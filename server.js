@@ -4,7 +4,9 @@ const express = require("express");
 const { WebSocketServer, WebSocket } = require("ws");
 
 const app = express();
-app.use(express.static(path.join(__dirname, "public")));
+app.get("/", (_req, res) =>
+  res.sendFile(path.join(__dirname, "index.html"))
+);
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
 const server = http.createServer(app);
