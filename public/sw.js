@@ -1,0 +1,2 @@
+self.addEventListener('push',event=>{let d={};try{d=event.data.json()}catch{}event.waitUntil(self.registration.showNotification(d.title||'MultiCam',{body:d.body||'Camera access request',tag:d.requestId||'multicam',data:{url:d.url||'/'},icon:'/icon.svg'}));});
+self.addEventListener('notificationclick',event=>{event.notification.close();const url=event.notification.data?.url||'/';event.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const c of list){if('focus'in c){c.navigate(url);return c.focus();}}return clients.openWindow(url);}));});
